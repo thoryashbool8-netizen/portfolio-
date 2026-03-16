@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="تواصل مع Loving Holmes لحجز خدمات رعاية الكلاب أو طرح استفسارات." />
+  <meta name="keywords" content="اتصل بنا, حجز, رعاية كلاب, معلومات التواصل" />
+  <meta name="author" content="فريق Loving Holmes" />
+  <title>Loving Holmes | الحجز والتواصل</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="controls">
+        <button id="darkToggle" class="icon-btn" aria-pressed="false" title="وضع مظلم">🌙</button>
+        <div class="font-controls">
+          <button id="fontDec" class="icon-btn" title="تصغير الخط">A-</button>
+          <button id="fontInc" class="icon-btn" title="تكبير الخط">A+</button>
+        </div>
+      </div>
+      <div id="google_translate_element" class="translate" aria-hidden="false"></div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="media/logo.png" class="logo" alt="شعار Loving Holmes" />
+        <span>Loving Holmes</span>
+      </a>
+      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false">القائمة</button>
+      <nav id="site-nav" class="nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="packages.html">الحزم</a>
+        <a href="facilities.html">المرافق</a>
+        <a href="contact.html">الحجز والتواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <header class="page-header">
+      <h1>الحجز والتواصل</h1>
+      <p class="muted">املأ البيانات وسنعاود التواصل معك .</p>
+    </header>
+
+    <!-- نموذج الحجز + Validation -->
+    <section class="section">
+      <h2 class="section-title">نموذج الحجز</h2>
+
+      <form id="bookingForm" class="form" novalidate onsubmit="return validateEntry()">
+        <div class="field">
+          <label for="owner">اسم المالك</label>
+          <input id="owner" name="owner" type="text" placeholder="مثال: أحمد محمد" required />
+          <div class="error" id="ownerErr" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الهاتف</label>
+          <input id="phone" name="phone" type="tel" placeholder="مثال: 07xxxxxxxx" required />
+          <div class="error" id="phoneErr" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="dogtype">نوع/سلالة الكلب</label>
+          <input id="dogtype" name="dogtype" type="text" placeholder="مثال: Pomeranian" required />
+          <div class="error" id="dogtypeErr" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="pkg">اختيار الحزمة</label>
+          <select id="pkg" name="pkg" required>
+            <option value="">اختر الحزمة</option>
+            <option value="premium">المميزة</option>
+            <option value="classic">الكلاسيكية</option>
+            <option value="day">اليومية</option>
+            <option value="custom">مخصصة (تواصل معنا)</option>
+          </select>
+          <div class="error" id="pkgErr" aria-live="polite"></div>
+        </div>
+
+        <div class="two-cols">
+          <div class="field">
+            <label for="checkin">تاريخ الدخول</label>
+            <input id="checkin" name="checkin" type="date" required />
+            <div class="error" id="checkinErr" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="checkout">تاريخ الخروج</label>
+            <input id="checkout" name="checkout" type="date" required />
+            <div class="error" id="checkoutErr" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="msg">ملاحظات إضافية</label>
+          <textarea id="msg" name="msg" rows="4" placeholder="حساسية، دواء، سلوك…"></textarea>
+        </div>
+
+        <div class="field">
+          <label>
+            <input id="terms" name="terms" type="checkbox" required />
+            أوافق على الشروط والأحكام
+          </label>
+          <div class="error" id="termsErr" aria-live="polite"></div>
+        </div>
+
+        <button class="btn" type="submit" onclick="return confirmBooking()">إرسال</button>
+        <p id="formStatus" class="muted" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="info">
+      <h2>معلومات التواصل</h2>
+      <ul class="list">
+        <li><strong>الهاتف:</strong> 07xxxxxxxx</li>
+        <li><strong>البريد:</strong> example@email.com</li>
+        <li><strong>العنوان:</strong> اكتب عنوانك هنا</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© Loving Holmes</p>
+      <p class="muted"><a href="index.html">عودة للرئيسية</a></p>
+    </div>
+  </footer>
+</body>
+</html>

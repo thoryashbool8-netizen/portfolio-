@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="اكتشف حزم الإقامة المختلفة في Loving Holmes واختر الأنسب لكلبك." />
+  <meta name="keywords" content="حزم, إقامة كلاب, مميزة, كلاسيكية, يومية" />
+  <meta name="author" content="فريق Loving Holmes" />
+  <title>Loving Holmes | الحزم</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="controls">
+        <button id="darkToggle" class="icon-btn" aria-pressed="false" title="وضع مظلم">🌙</button>
+        <div class="font-controls">
+          <button id="fontDec" class="icon-btn" title="تصغير الخط">A-</button>
+          <button id="fontInc" class="icon-btn" title="تكبير الخط">A+</button>
+        </div>
+      </div>
+      <div id="google_translate_element" class="translate" aria-hidden="false"></div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="media/logo.png" class="logo" alt="شعار Loving Holmes" />
+        <span>Loving Holmes</span>
+      </a>
+      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false">القائمة</button>
+      <nav id="site-nav" class="nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="packages.html">الحزم</a>
+        <a href="facilities.html">المرافق</a>
+        <a href="contact.html">الحجز والتواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <header class="page-header">
+      <h1>الحزم المتوفرة</h1>
+      <p class="muted">اختر الحزمة الأنسب حسب مدة الإقامة واحتياجات كلبك.</p>
+    </header>
+
+    <section class="info">
+      <h2>نصيحة عامة لاختيار الحزمة</h2>
+      <p>
+        للإقامة الطويلة أو أعلى مستوى خدمات اختر <strong>المميزة</strong>.
+        للإقامة الاعتيادية اختر <strong>الكلاسيكية</strong>.
+        لزيارة قصيرة خلال اليوم اختر <strong>اليومية</strong>.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">ابحث عن الحزمة المناسبة</h2>
+      <div class="search-row">
+        <input id="searchInput" type="text" placeholder="ابحث عن الحزمة (المميزة، الكلاسيكية، اليومية)..." />
+        <button class="btn btn-small" type="button" onclick="searchPackages()">بحث</button>
+      </div>
+      <p id="searchResult" class="muted" aria-live="polite"></p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">قارن بين الحزم</h2>
+      <div class="grid">
+        <article class="card card-highlight" id="premium">
+          <img src="media/dog2.jpg" alt="الحزمة المميزة" />
+          <h3>الحزمة المميزة</h3>
+          <ul class="list">
+            <li>إقامة مريحة في غرفة خاصة</li>
+            <li>المشي خارج مرات متعددة وممارسة ألعاب متنوعة</li>
+            <li>جلسة حلاقة وتنظيف ضمن الحزمة</li>
+            <li>وجبات كاملة ومشروبات صحية</li>
+            <li>خدمة توصيل إلى المنزل</li>
+            <li>مساحة لعب خاصة وإشراف أثناء اليوم</li>
+            <li>خدمات بيطرية متاحة على مدار الساعة</li>
+          </ul>
+          <a class="btn btn-small" href="contact.html">احجز المميزة</a>
+        </article>
+
+        <article class="card">
+          <img src="media/dog4.avif" alt="الحزمة الكلاسيكية" />
+          <h3>الحزمة الكلاسيكية</h3>
+          <ul class="list">
+            <li>إقامة مريحة مع رفاهية معتدلة</li>
+            <li>مرتين يومياً للمشي وممارسة ثلاث أنشطة إشرافية</li>
+            <li>جلسة حلاقة وتنظيف اختيارية</li>
+            <li>وجبات متوازنة</li>
+            <li>حظيرة داخلية ونادي ألعاب مجاني</li>
+            <li>خدمات بيطرية عند الحاجة</li>
+          </ul>
+          <a class="btn btn-small" href="contact.html">احجز الكلاسيكية</a>
+        </article>
+
+        <article class="card">
+          <img src="media/dog3.avif" alt="الحزمة اليومية" />
+          <h3>الحزمة اليومية</h3>
+          <ul class="list">
+            <li>من 8 صباحًا إلى 8 مساءً</li>
+            <li>مرتين يومياً للمشي في المراعي الخارجية</li>
+            <li>منطقة لعب خارجية مع مشرف كلب</li>
+            <li>مناسبة للزيارات القصيرة</li>
+            <li>خدمة نقل ذهاباً وإياباً (اختياري)</li>
+          </ul>
+          <a class="btn btn-small" href="contact.html">احجز اليومية</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© Loving Holmes</p>
+      <p class="muted"><a href="index.html">عودة للرئيسية</a></p>
+    </div>
+  </footer>
+</body>
+</html>
